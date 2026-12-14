@@ -1,0 +1,2 @@
+# Keep every file byte for byte, so the published SHA-256 values match.
+* -text
