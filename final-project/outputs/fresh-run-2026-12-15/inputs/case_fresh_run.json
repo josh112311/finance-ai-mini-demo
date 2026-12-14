@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "label": "Fresh synthetic case for CNY-exporter treasury (2026-12-15 run)",
+  "base_currency": "CNY",
+  "foreign_currencies": [
+    "USD",
+    "EUR",
+    "JPY"
+  ],
+  "window_start": "2023-03-06",
+  "horizon_weeks": 13,
+  "ledger_file": "ledger_fresh_run.csv",
+  "opening_balances": {
+    "CNY": 600000,
+    "USD": 0,
+    "EUR": 0,
+    "JPY": 0
+  },
+  "spread_per_side": 0.003,
+  "fixed_fee_base": 140,
+  "min_base_buffer": 70000,
+  "partial_payments": false,
+  "late_penalty_basis_days": 365,
+  "late_penalty_days_per_week": 7,
+  "late_penalty_rule": "per week deferred: original invoice amount * late_penalty_annual * 7 / 365 added to the invoice's outstanding amount (simple, non-compounding)",
+  "rates_file_note": "final-project/data/fx/usd_cross_rates.csv (real ECB reference rates)"
+}

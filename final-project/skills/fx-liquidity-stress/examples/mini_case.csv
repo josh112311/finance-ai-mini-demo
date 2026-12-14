@@ -1,0 +1,5 @@
+id,kind,currency,amount,due_offset_days,counterparty,critical,late_penalty_annual
+MC-AR-USD-01,AR,USD,10000,0,Northgate Apparel Ltd,0,0
+MC-AR-EUR-01,AR,EUR,8000,1,Mueller & Sohne GmbH,0,0
+MC-AP-EUR-01,AP,EUR,5000,2,Rossi Componenti S.p.A.,0,0
+MC-AP-EUR-02,AP,EUR,6000,7,Bergstrom Industrier AB,0,0

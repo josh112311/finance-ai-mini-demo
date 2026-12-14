@@ -1,0 +1,762 @@
+{
+  "audit": "audit.py",
+  "expect_runs": 16,
+  "failures": [],
+  "pass": true,
+  "run": "run",
+  "sections": {
+    "P1-CRIT-S0": {
+      "a": {
+        "items": 65,
+        "max_diff": 2.9103830456733704e-10,
+        "pass": true
+      },
+      "a2": {
+        "items": 9,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": "0 items",
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": "0 items",
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 34,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 12,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 55,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 2.3283064365386963e-10,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P1-CRIT-S1": {
+      "a": {
+        "items": 65,
+        "max_diff": 1.1641532182693481e-10,
+        "pass": true
+      },
+      "a2": {
+        "items": 9,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": 4,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 34,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 16,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 59,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P1-CRIT-S2": {
+      "a": {
+        "items": 65,
+        "max_diff": 1.1641532182693481e-10,
+        "pass": true
+      },
+      "a2": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": 8,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": 16,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 26,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 27,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 59,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 2.9103830456733704e-11,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P1-CRIT-S3": {
+      "a": {
+        "items": 65,
+        "max_diff": 5.820766091346741e-11,
+        "pass": true
+      },
+      "a2": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": 14,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": 28,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 24,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 38,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 68,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 1.1641532182693481e-10,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P1-FIFO-S0": {
+      "a": {
+        "items": 65,
+        "max_diff": 2.3283064365386963e-10,
+        "pass": true
+      },
+      "a2": {
+        "items": 9,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": "0 items",
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": "0 items",
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 34,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 12,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 55,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 2.3283064365386963e-10,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P1-FIFO-S1": {
+      "a": {
+        "items": 65,
+        "max_diff": 1.1641532182693481e-10,
+        "pass": true
+      },
+      "a2": {
+        "items": 9,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": 3,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 34,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 18,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 61,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P1-FIFO-S2": {
+      "a": {
+        "items": 65,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a2": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": 12,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": 24,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 28,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 35,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 69,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P1-FIFO-S3": {
+      "a": {
+        "items": 65,
+        "max_diff": 2.3283064365386963e-10,
+        "pass": true
+      },
+      "a2": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": 14,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": 28,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 24,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 38,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 68,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 1.7462298274040222e-10,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P2-CRIT-S0": {
+      "a": {
+        "items": 65,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a2": {
+        "items": 9,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": 59,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": 118,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 121,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 132,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 1.1641532182693481e-10,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P2-CRIT-S1": {
+      "a": {
+        "items": 65,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a2": {
+        "items": 9,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": 59,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": 118,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 121,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 132,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 4.656612873077393e-10,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P2-CRIT-S2": {
+      "a": {
+        "items": 65,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a2": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": 59,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": 118,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 121,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 129,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 4.656612873077393e-10,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P2-CRIT-S3": {
+      "a": {
+        "items": 65,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a2": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": 59,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": 118,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 121,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 129,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 2.3283064365386963e-10,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P2-FIFO-S0": {
+      "a": {
+        "items": 65,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a2": {
+        "items": 9,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": 63,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": 126,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 128,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 139,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 4.656612873077393e-10,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P2-FIFO-S1": {
+      "a": {
+        "items": 65,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a2": {
+        "items": 9,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": 63,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": 126,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 128,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 139,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 2.3283064365386963e-10,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P2-FIFO-S2": {
+      "a": {
+        "items": 65,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a2": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": 63,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": 126,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 128,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 136,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 5.820766091346741e-11,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P2-FIFO-S3": {
+      "a": {
+        "items": 65,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a2": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": 63,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": 126,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 128,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 136,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 15,
+        "max_diff": 3.4924596548080444e-10,
+        "pass": true
+      },
+      "f": {
+        "items": 88,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    }
+  },
+  "tolerance": 1e-06
+}
