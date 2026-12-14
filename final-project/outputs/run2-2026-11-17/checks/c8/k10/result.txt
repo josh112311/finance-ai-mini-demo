@@ -1,0 +1,8 @@
+C8 k=10 decision_day=2025-03-10 seed=7 factors in [0.8,1.2]
+sha256 rows week<=k base: acf94931e28d9b3dc5af93382a1a3df33ae6afcd36b4766ee7f4161762cc13ba
+sha256 rows week<=k k10:   acf94931e28d9b3dc5af93382a1a3df33ae6afcd36b4766ee7f4161762cc13ba
+identical (week<=k): True
+sha256 rows week>k  base: 51e0c927e8e5fb57b8c61541ae16f7d07641d95a2c8f501801dfea3154809965
+sha256 rows week>k  k10:   add897c2eb09083530145044c5ce97a26ea6a173371d9f0c9820f2ca4968563d
+differ (week>k): True
+status: PASS

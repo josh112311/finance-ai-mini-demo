@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "label": "Synthetic hand-check mini case (C1)",
+  "base_currency": "USD",
+  "foreign_currencies": ["EUR", "JPY"],
+  "window_start": "2025-01-06",
+  "horizon_weeks": 2,
+  "ledger_file": "mini_case.csv",
+  "opening_balances": {"USD": 50000, "EUR": 0, "JPY": 0},
+  "spread_per_side": 0.003,
+  "fixed_fee_usd": 20,
+  "min_usd_buffer": 0,
+  "partial_payments": false,
+  "late_penalty_basis_days": 365,
+  "late_penalty_days_per_week": 7,
+  "late_penalty_rule": "per week deferred: original invoice amount * late_penalty_annual * 7 / 365 added to the invoice's outstanding amount (simple, non-compounding)",
+  "constant_rates_note": "C1 is run on a temporary constant-rate file: EUR_per_USD 0.90, JPY_per_USD 150"
+}

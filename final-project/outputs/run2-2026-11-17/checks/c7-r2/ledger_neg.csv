@@ -1,0 +1,31 @@
+id,kind,currency,amount,due_offset_days,counterparty,critical,late_penalty_annual
+AP-EUR-01,AP,EUR,-1000.0,5,Van der Meer Tooling BV,0,0.12
+AP-EUR-02,AP,EUR,18500,14,Van der Meer Tooling BV,0,0.12
+AP-EUR-03,AP,EUR,10800,27,Schmidt Werkzeug GmbH,0,0.06
+AP-EUR-04,AP,EUR,23500,29,Schmidt Werkzeug GmbH,1,0.18
+AP-EUR-05,AP,EUR,30000,31,De Vries Machinery B.V.,0,0.0
+AP-EUR-06,AP,EUR,8400,34,Kowalski Steel Sp. z o.o.,0,0.12
+AP-EUR-07,AP,EUR,23600,37,Rossi Componenti S.p.A.,0,0.06
+AP-EUR-08,AP,EUR,10000,56,De Vries Machinery B.V.,1,0.24
+AP-EUR-09,AP,EUR,34500,67,De Vries Machinery B.V.,0,0.06
+AP-EUR-10,AP,EUR,33700,84,Schmidt Werkzeug GmbH,0,0.06
+AP-JPY-01,AP,JPY,2019700,11,Kobayashi Metals Ltd,0,0.18
+AP-JPY-02,AP,JPY,5169500,22,Tanaka Precision K.K.,0,0.0
+AP-JPY-03,AP,JPY,2192600,40,Kobayashi Metals Ltd,0,0.06
+AP-JPY-04,AP,JPY,5779400,51,Sato Packaging K.K.,0,0.12
+AP-JPY-05,AP,JPY,5667600,58,Sakamoto Robotics K.K.,0,0.0
+AP-JPY-06,AP,JPY,4877600,60,Nakamura Circuit Works,1,0.06
+AP-JPY-07,AP,JPY,5838400,76,Yamashita Electronics Co.,0,0.12
+AP-JPY-08,AP,JPY,3783900,82,Tanaka Precision K.K.,0,0.12
+AR-EUR-01,AR,EUR,16700,8,Casa Verde Imports BV,0,0.0
+AR-EUR-02,AR,EUR,34000,24,Atelier Fontaine SARL,0,0.0
+AR-EUR-03,AR,EUR,15700,55,Atelier Fontaine SARL,0,0.0
+AR-EUR-04,AR,EUR,15600,79,Atelier Fontaine SARL,0,0.0
+AR-USD-01,AR,USD,49700,4,Oakhill Distribution Inc.,0,0.0
+AR-USD-02,AR,USD,44900,13,Oakhill Distribution Inc.,0,0.0
+AR-USD-03,AR,USD,59800,16,Bluewave Trading LLC,0,0.0
+AR-USD-04,AR,USD,67500,33,Bluewave Trading LLC,0,0.0
+AR-USD-05,AR,USD,51000,45,Oakhill Distribution Inc.,0,0.0
+AR-USD-06,AR,USD,61000,62,Northgate Apparel Ltd,0,0.0
+AR-USD-07,AR,USD,70100,71,Northgate Apparel Ltd,0,0.0
+AR-USD-08,AR,USD,26100,89,Keystone Instruments Inc.,0,0.0

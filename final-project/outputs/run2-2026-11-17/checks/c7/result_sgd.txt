@@ -1,0 +1,11 @@
+C7 variant: sgd
+ledger input sha256: f1cad758148683060b64c1c7cc13fbdcfa78bbbbf05e2853383153b043b3df91
+altered ledger sha256: c50821f14188d87f70c2ca9f739d19907af2a6b03bcf0ce606da275a7a4d0c84
+expected: error and no files created
+returncode: 1
+files created: none
+status: PASS
+stdout:
+
+stderr:
+ERROR: unknown currency: SGD

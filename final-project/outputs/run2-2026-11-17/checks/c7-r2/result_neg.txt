@@ -1,0 +1,11 @@
+C7 variant: neg
+ledger input sha256: c5bb459b3b79d8adedff287da4d6b691681a8bd2181705df8080e9b2ad7ea7e8
+altered ledger sha256: c74f2e6df7f7a2dbf591509b524fafcf6cc1235ed4b3e9e71aa8ed02a656e23a
+expected: error and no files created
+returncode: 1
+files created: none
+status: PASS
+stdout:
+
+stderr:
+ERROR: amount <= 0 for id AP-EUR-01

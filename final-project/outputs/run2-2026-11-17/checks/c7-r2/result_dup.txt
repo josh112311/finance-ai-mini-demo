@@ -1,0 +1,11 @@
+C7 variant: dup
+ledger input sha256: c5bb459b3b79d8adedff287da4d6b691681a8bd2181705df8080e9b2ad7ea7e8
+altered ledger sha256: 61436691f059ad52ed828035e0236f4938ff4f72cd536c1d6ec253434cb608da
+expected: error and no files created
+returncode: 1
+files created: none
+status: PASS
+stdout:
+
+stderr:
+ERROR: duplicate id: AP-EUR-01

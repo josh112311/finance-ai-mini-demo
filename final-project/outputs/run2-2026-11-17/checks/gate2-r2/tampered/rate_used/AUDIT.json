@@ -1,0 +1,106 @@
+{
+  "audit": "audit.py",
+  "expect_runs": 2,
+  "failures": [
+    "run P1-FIFO-S0 [d] rate_used 0.91 != mid 0.9 for EUR (A5)"
+  ],
+  "pass": false,
+  "run": "rate_used",
+  "sections": {
+    "P1-FIFO-S0": {
+      "a": {
+        "items": 8,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a2": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": "0 items",
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": "0 items",
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 10,
+        "max_diff": 0.010000000000000009,
+        "pass": false
+      },
+      "e": {
+        "items": 13,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "f": {
+        "items": 3,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P2-FIFO-S0": {
+      "a": {
+        "items": 8,
+        "max_diff": 7.275957614183426e-12,
+        "pass": true
+      },
+      "a2": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": "0 items",
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": "0 items",
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 13,
+        "max_diff": 7.275957614183426e-12,
+        "pass": true
+      },
+      "f": {
+        "items": 3,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    }
+  },
+  "tolerance": 1e-06
+}

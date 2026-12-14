@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "label": "Synthetic treasury stress-test case (Run 2, FX & liquidity tester)",
+  "base_currency": "USD",
+  "foreign_currencies": ["EUR", "JPY"],
+  "window_start": "2025-01-06",
+  "horizon_weeks": 13,
+  "ledger_file": "ledger_v1.csv",
+  "opening_balances": {"USD": 120000, "EUR": 10000, "JPY": 500000},
+  "spread_per_side": 0.003,
+  "fixed_fee_usd": 20,
+  "min_usd_buffer": 0,
+  "partial_payments": false,
+  "late_penalty_basis_days": 365,
+  "late_penalty_days_per_week": 7,
+  "late_penalty_basis": "original invoice amount (simple, non-compounding)",
+  "base_currency_param_note": "base_currency is a parameter in case_*.json (default USD); with a non-USD base, derive every rate from the USD crosses: X per base = X_per_USD / base_per_USD, and report balances, conversions and metrics in the base currency",
+  "late_penalty_rule": "per week deferred: original invoice amount * late_penalty_annual * 7 / 365 added to the invoice's outstanding amount (simple, non-compounding)",
+  "decision_day_rule": "week k decision day = first rates-file date on or after window_start + 7*(k-1) days; rows with due_offset_days in [7*(k-1), 7*k-1] settle in week k"
+}

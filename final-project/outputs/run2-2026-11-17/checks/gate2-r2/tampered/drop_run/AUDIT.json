@@ -1,0 +1,59 @@
+{
+  "audit": "audit.py",
+  "expect_runs": 2,
+  "failures": [
+    "A7: expected 2 run(s), found 1: ['P1-FIFO-S0']"
+  ],
+  "pass": false,
+  "run": "drop_run",
+  "sections": {
+    "P1-FIFO-S0": {
+      "a": {
+        "items": 8,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a2": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": "0 items",
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": "0 items",
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 10,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 13,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "f": {
+        "items": 3,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    }
+  },
+  "tolerance": 1e-06
+}

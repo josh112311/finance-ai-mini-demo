@@ -1,0 +1,81 @@
+{
+  "audit": "audit.py",
+  "failures": [
+    "run P1-FIFO-S0 [a] week 1 EUR balance 0 != recomputed -1",
+    "run P1-FIFO-S0 [a] week 1 total_base 63250 != recomputed 63248.8888889",
+    "run P1-FIFO-S0 [a] week 2 EUR balance 0 != recomputed -1",
+    "run P1-FIFO-S0 [a] week 2 total_base 56543.3333333 != recomputed 56542.2222222",
+    "run P1-FIFO-S0 [c] payment MC-AP-EUR-01 week 1 outstanding 5001 != 5000 (ledger + penalties)",
+    "run P1-FIFO-S0 [e] summary ending_value 56543.3333333 != recomputed 56542.2222222",
+    "run P1-FIFO-S0 [e] summary avg_idle_foreign 0 != recomputed -1.11111111111"
+  ],
+  "pass": false,
+  "run": "failproof",
+  "sections": {
+    "P1-FIFO-S0": {
+      "a": {
+        "items": 8,
+        "max_diff": 1.1111111111094942,
+        "pass": false
+      },
+      "b": {
+        "items": 9,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 2,
+        "max_diff": 1.0,
+        "pass": false
+      },
+      "d": {
+        "items": 10,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 13,
+        "max_diff": 1.1111111111111112,
+        "pass": false
+      },
+      "f": {
+        "items": 3,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P2-FIFO-S0": {
+      "a": {
+        "items": 8,
+        "max_diff": 7.275957614183426e-12,
+        "pass": true
+      },
+      "b": {
+        "items": 3,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 13,
+        "max_diff": 7.275957614183426e-12,
+        "pass": true
+      },
+      "f": {
+        "items": 3,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    }
+  },
+  "tolerance": 1e-06
+}

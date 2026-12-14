@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "label": "Synthetic invoice ledger (Option B) for Run 2 \u2014 fictional counterparties",
+  "seed": 20261116,
+  "generator_script": "scripts/gen_ledger.py",
+  "generated_date": "2026-11-18",
+  "filename": "ledger_v1.csv",
+  "columns": [
+    "id",
+    "kind",
+    "currency",
+    "amount",
+    "due_offset_days",
+    "counterparty",
+    "critical",
+    "late_penalty_annual"
+  ],
+  "counts": {
+    "AR_USD": 8,
+    "AR_EUR": 4,
+    "AP_EUR": 10,
+    "AP_JPY": 8,
+    "total": 30
+  },
+  "amount_ranges": {
+    "AR_USD": "20,000-90,000 (drawn uniformly from the full spec range)",
+    "AR_EUR": "15,000-40,000 (drawn uniformly from the full spec range)",
+    "AP_EUR": "8,000-35,000 (drawn uniformly from the full spec range)",
+    "AP_JPY": "1,500,000-6,000,000 (drawn uniformly from the full spec range)"
+  },
+  "amount_drawing": "amounts drawn uniformly from the spec ranges; no liquidity shaping",
+  "rounding": "amounts rounded to hundreds",
+  "due_offset_range_days": [
+    4,
+    89
+  ],
+  "busy_weeks_at_least_3_payables": {
+    "5": [
+      "AP-EUR-04",
+      "AP-EUR-05",
+      "AP-EUR-06"
+    ],
+    "9": [
+      "AP-EUR-08",
+      "AP-JPY-05",
+      "AP-JPY-06"
+    ]
+  },
+  "critical_ids": [
+    "AP-EUR-04",
+    "AP-EUR-08",
+    "AP-JPY-06"
+  ],
+  "penalty_rate_set": [
+    0.0,
+    0.06,
+    0.12,
+    0.18,
+    0.24
+  ],
+  "penalty_rule": "AR rows carry critical=0 and late_penalty_annual=0",
+  "ledger_sha256": "c5bb459b3b79d8adedff287da4d6b691681a8bd2181705df8080e9b2ad7ea7e8"
+}

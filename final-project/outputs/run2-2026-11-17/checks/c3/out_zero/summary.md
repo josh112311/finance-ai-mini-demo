@@ -1,0 +1,107 @@
+# Run 2 summary
+
+Executed at: 2026-12-14 23:09:56
+
+The ledger is synthetic; the exchange rates are real ECB reference rates.
+
+## Runs
+
+| run_id | policy | priority | scenario | ending_value | fees_paid | spread_paid | tickets | penalties_accrued | late_invoices | critical_misses | unpaid_invoices | max_gap_EUR | max_gap_JPY | max_gap_total | avg_idle_foreign | outside_horizon |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1-FIFO-S0 | P1 | FIFO | S0 | 179019.7777777777 | 0.0 | 0.0 | 22 | 0.0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 256.4102564102564 | 0 |
+| P1-FIFO-S1 | P1 | FIFO | S1 | 100838.11111111101 | 0.0 | 0.0 | 22 | 0.0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 256.4102564102564 | 0 |
+| P1-FIFO-S2 | P1 | FIFO | S2 | 4469.624499238933 | 0.0 | 0.0 | 21 | 16.819945205479453 | 1 | 0 | 0 | 0.0 | 14617.333333333334 | 14617.333333333334 | 256.4102564102564 | 4 |
+| P1-FIFO-S3 | P1 | FIFO | S3 | -47786.11800304412 | 0.0 | 0.0 | 19 | 270.8957808219178 | 5 | 1 | 2 | 38333.333333333336 | 32517.333333333332 | 62728.498800608824 | 256.4102564102564 | 4 |
+| P1-CRIT-S0 | P1 | CRIT | S0 | 179019.7777777777 | 0.0 | 0.0 | 22 | 0.0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 256.4102564102564 | 0 |
+| P1-CRIT-S1 | P1 | CRIT | S1 | 100838.11111111101 | 0.0 | 0.0 | 22 | 0.0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 256.4102564102564 | 0 |
+| P1-CRIT-S2 | P1 | CRIT | S2 | 4469.624499238933 | 0.0 | 0.0 | 21 | 16.819945205479453 | 1 | 0 | 0 | 0.0 | 14617.333333333334 | 14617.333333333334 | 256.4102564102564 | 4 |
+| P1-CRIT-S3 | P1 | CRIT | S3 | -47704.591208523605 | 0.0 | 0.0 | 19 | 189.36898630136986 | 4 | 0 | 2 | 37444.444444444445 | 37784.0 | 62728.498800608824 | 256.4102564102564 | 4 |
+| P2-FIFO-S0 | P2 | FIFO | S0 | 179019.77777777775 | 0.0 | 0.0 | 14 | 0.0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 35100.18803418803 | 0 |
+| P2-FIFO-S1 | P2 | FIFO | S1 | 100838.11111111108 | 0.0 | 0.0 | 14 | 0.0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 34898.905982905984 | 0 |
+| P2-FIFO-S2 | P2 | FIFO | S2 | 4432.207293759518 | 0.0 | 0.0 | 18 | 54.23715068493151 | 2 | 1 | 0 | 0.0 | 18764.81994520548 | 18764.81994520548 | 29086.72511040862 | 4 |
+| P2-FIFO-S3 | P2 | FIFO | S3 | -47802.937948249615 | 0.0 | 0.0 | 19 | 287.71572602739724 | 7 | 1 | 2 | 22616.666666666668 | 25085.130167427695 | 47701.79683409436 | 24500.96046832924 | 4 |
+| P2-CRIT-S0 | P2 | CRIT | S0 | 179019.77777777775 | 0.0 | 0.0 | 14 | 0.0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 35100.18803418803 | 0 |
+| P2-CRIT-S1 | P2 | CRIT | S1 | 100838.11111111108 | 0.0 | 0.0 | 14 | 0.0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 34898.905982905984 | 0 |
+| P2-CRIT-S2 | P2 | CRIT | S2 | 4469.624499238966 | 0.0 | 0.0 | 18 | 16.819945205479453 | 2 | 0 | 0 | 0.0 | 18764.81994520548 | 18764.81994520548 | 29500.488055262853 | 4 |
+| P2-CRIT-S3 | P2 | CRIT | S3 | -47758.82835920852 | 0.0 | 0.0 | 19 | 243.60613698630135 | 6 | 1 | 2 | 22616.666666666668 | 37784.0 | 47657.68724505327 | 24468.883194005386 | 4 |
+
+## Outside-horizon receipts
+
+P1-FIFO-S2: AR-EUR-04 EUR 15600.0 offset 109
+P1-FIFO-S2: AR-USD-06 USD 61000.0 offset 92
+P1-FIFO-S2: AR-USD-07 USD 70100.0 offset 101
+P1-FIFO-S2: AR-USD-08 USD 26100.0 offset 119
+P1-FIFO-S3: AR-EUR-04 EUR 13260.0 offset 109
+P1-FIFO-S3: AR-USD-06 USD 51850.0 offset 92
+P1-FIFO-S3: AR-USD-07 USD 59585.0 offset 101
+P1-FIFO-S3: AR-USD-08 USD 22185.0 offset 119
+P1-CRIT-S2: AR-EUR-04 EUR 15600.0 offset 109
+P1-CRIT-S2: AR-USD-06 USD 61000.0 offset 92
+P1-CRIT-S2: AR-USD-07 USD 70100.0 offset 101
+P1-CRIT-S2: AR-USD-08 USD 26100.0 offset 119
+P1-CRIT-S3: AR-EUR-04 EUR 13260.0 offset 109
+P1-CRIT-S3: AR-USD-06 USD 51850.0 offset 92
+P1-CRIT-S3: AR-USD-07 USD 59585.0 offset 101
+P1-CRIT-S3: AR-USD-08 USD 22185.0 offset 119
+P2-FIFO-S2: AR-EUR-04 EUR 15600.0 offset 109
+P2-FIFO-S2: AR-USD-06 USD 61000.0 offset 92
+P2-FIFO-S2: AR-USD-07 USD 70100.0 offset 101
+P2-FIFO-S2: AR-USD-08 USD 26100.0 offset 119
+P2-FIFO-S3: AR-EUR-04 EUR 13260.0 offset 109
+P2-FIFO-S3: AR-USD-06 USD 51850.0 offset 92
+P2-FIFO-S3: AR-USD-07 USD 59585.0 offset 101
+P2-FIFO-S3: AR-USD-08 USD 22185.0 offset 119
+P2-CRIT-S2: AR-EUR-04 EUR 15600.0 offset 109
+P2-CRIT-S2: AR-USD-06 USD 61000.0 offset 92
+P2-CRIT-S2: AR-USD-07 USD 70100.0 offset 101
+P2-CRIT-S2: AR-USD-08 USD 26100.0 offset 119
+P2-CRIT-S3: AR-EUR-04 EUR 13260.0 offset 109
+P2-CRIT-S3: AR-USD-06 USD 51850.0 offset 92
+P2-CRIT-S3: AR-USD-07 USD 59585.0 offset 101
+P2-CRIT-S3: AR-USD-08 USD 22185.0 offset 119
+
+## Partial or zero pre-buys
+
+P2-FIFO-S2 week 4 EUR: need 61900.0, bought 24564.800000000003 (partial)
+P2-FIFO-S2 week 5 EUR: need 23600.0, bought 7394.800000000003 (partial)
+P2-FIFO-S2 week 5 JPY: need 2192600.0, bought 0.0 (zero)
+P2-FIFO-S2 week 6 JPY: need 2195122.9917808217, bought 0.0 (zero)
+P2-FIFO-S2 week 8 JPY: need 10545200.0, bought 7730477.008219178 (partial)
+P2-FIFO-S2 week 9 EUR: need 10005.199999999997, bought 0.0 (zero)
+P2-FIFO-S2 week 9 JPY: need 2820335.5726027396, bought 0.0 (zero)
+P2-FIFO-S2 week 10 JPY: need 5838400.0, bought 5637131.094063928 (partial)
+P2-FIFO-S2 week 12 EUR: need 33700.0, bought 21988.98656438357 (partial)
+P2-FIFO-S3 week 4 EUR: need 61900.0, bought 24564.800000000003 (partial)
+P2-FIFO-S3 week 5 EUR: need 23600.0, bought 685.3000000000023 (partial)
+P2-FIFO-S3 week 5 JPY: need 2192600.0, bought 0.0 (zero)
+P2-FIFO-S3 week 6 EUR: need 8746.85616438356, bought 0.0 (zero)
+P2-FIFO-S3 week 6 JPY: need 2195122.9917808217, bought 0.0 (zero)
+P2-FIFO-S3 week 8 JPY: need 10545200.0, bought 3916917.647488584 (partial)
+P2-FIFO-S3 week 9 EUR: need 15600.0, bought 0.0 (zero)
+P2-FIFO-S3 week 9 JPY: need 6633894.933333333, bought 0.0 (zero)
+P2-FIFO-S3 week 10 EUR: need 15639.698630136983, bought 11834.130399999998 (partial)
+P2-FIFO-S3 week 10 JPY: need 5838400.0, bought 0.0 (zero)
+P2-FIFO-S3 week 11 JPY: need 3783900.0, bought 29838.62831050319 (partial)
+P2-FIFO-S3 week 12 EUR: need 33700.0, bought 0.0 (zero)
+P2-FIFO-S3 week 12 JPY: need 3762769.5251141544, bought 0.0 (zero)
+P2-CRIT-S2 week 4 EUR: need 61900.0, bought 24564.800000000003 (partial)
+P2-CRIT-S2 week 5 EUR: need 23600.0, bought 7394.800000000001 (partial)
+P2-CRIT-S2 week 5 JPY: need 2192600.0, bought 0.0 (zero)
+P2-CRIT-S2 week 6 JPY: need 2195122.9917808217, bought 0.0 (zero)
+P2-CRIT-S2 week 8 JPY: need 10545200.0, bought 7730477.008219178 (partial)
+P2-CRIT-S2 week 9 EUR: need 10005.199999999997, bought 0.0 (zero)
+P2-CRIT-S2 week 9 JPY: need 2814722.991780822, bought 0.0 (zero)
+P2-CRIT-S2 week 10 JPY: need 5838400.0, bought 5642743.674885846 (partial)
+P2-CRIT-S2 week 12 EUR: need 33700.0, bought 22022.662049315073 (partial)
+P2-CRIT-S3 week 4 EUR: need 61900.0, bought 24564.800000000003 (partial)
+P2-CRIT-S3 week 5 EUR: need 23600.0, bought 685.3000000000008 (partial)
+P2-CRIT-S3 week 5 JPY: need 2192600.0, bought 0.0 (zero)
+P2-CRIT-S3 week 6 EUR: need 8746.856164383562, bought 0.0 (zero)
+P2-CRIT-S3 week 6 JPY: need 2195122.9917808217, bought 0.0 (zero)
+P2-CRIT-S3 week 8 JPY: need 10545200.0, bought 3916917.647488584 (partial)
+P2-CRIT-S3 week 9 EUR: need 15600.0, bought 0.0 (zero)
+P2-CRIT-S3 week 9 JPY: need 6633894.933333333, bought 0.0 (zero)
+P2-CRIT-S3 week 10 JPY: need 11506000.0, bought 5039955.066666667 (partial)
+P2-CRIT-S3 week 11 JPY: need 3783900.0, bought 36455.066666667335 (partial)
+P2-CRIT-S3 week 12 EUR: need 33700.0, bought 0.0 (zero)
+P2-CRIT-S3 week 12 JPY: need 3756153.08675799, bought 0.0 (zero)

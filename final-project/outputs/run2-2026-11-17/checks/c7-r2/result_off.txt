@@ -1,0 +1,11 @@
+C7 variant: off
+ledger input sha256: c5bb459b3b79d8adedff287da4d6b691681a8bd2181705df8080e9b2ad7ea7e8
+altered ledger sha256: f5228828108cb0bbf2fa5bfb225bb332062717c9bf6a498737909ad391316eaf
+expected: error and no files created
+returncode: 1
+files created: none
+status: PASS
+stdout:
+
+stderr:
+ERROR: due_offset_days 95 outside [0, 90] for id AP-EUR-01

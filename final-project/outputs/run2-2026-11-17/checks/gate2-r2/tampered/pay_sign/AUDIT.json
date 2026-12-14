@@ -1,0 +1,112 @@
+{
+  "audit": "audit.py",
+  "expect_runs": 2,
+  "failures": [
+    "run P1-FIFO-S0 [a] week 1 EUR balance 0 != recomputed 10000",
+    "run P1-FIFO-S0 [a] week 1 total_base 63250 != recomputed 74361.1111111",
+    "run P1-FIFO-S0 [a] week 2 EUR balance 0 != recomputed 10000",
+    "run P1-FIFO-S0 [a] week 2 total_base 56543.3333333 != recomputed 67654.4444444",
+    "run P1-FIFO-S0 [c] payment MC-AP-EUR-01 week 1 outstanding 5000 != -5000 (ledger + penalties) (A6)",
+    "run P1-FIFO-S0 [e] summary ending_value 56543.3333333 != recomputed 67654.4444444",
+    "run P1-FIFO-S0 [e] summary avg_idle_foreign 0 != recomputed 11111.1111111"
+  ],
+  "pass": false,
+  "run": "pay_sign",
+  "sections": {
+    "P1-FIFO-S0": {
+      "a": {
+        "items": 8,
+        "max_diff": 11111.111111111117,
+        "pass": false
+      },
+      "a2": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": "0 items",
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": "0 items",
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 2,
+        "max_diff": 10000.0,
+        "pass": false
+      },
+      "d": {
+        "items": 10,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 13,
+        "max_diff": 11111.111111111117,
+        "pass": false
+      },
+      "f": {
+        "items": 3,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    },
+    "P2-FIFO-S0": {
+      "a": {
+        "items": 8,
+        "max_diff": 7.275957614183426e-12,
+        "pass": true
+      },
+      "a2": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a3": {
+        "items": "0 items",
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "a4": {
+        "items": "0 items",
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "b": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "c": {
+        "items": 2,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "d": {
+        "items": 6,
+        "max_diff": 0.0,
+        "pass": true
+      },
+      "e": {
+        "items": 13,
+        "max_diff": 7.275957614183426e-12,
+        "pass": true
+      },
+      "f": {
+        "items": 3,
+        "max_diff": 0.0,
+        "pass": true
+      }
+    }
+  },
+  "tolerance": 1e-06
+}
