@@ -1,6 +1,9 @@
 ---
 name: fx-liquidity-stress
 description: Simulate and audit a multi-currency FX & liquidity stress test. Given a ledger of receipts and payables, constant or ECB-derived rates, and a choice of policy (P1 sweep & spot-on-due or P2 7-day rolling netting), simulate over a weekly horizon set in the case file with scenarios S0-S3, then independently recompute and audit every output before reporting. Use when the user asks to stress-test FX liquidity, compare hedging policies, or verify a multi-currency cash-flow simulation.
+license: Apache-2.0
+metadata:
+  version: "1.0.0"
 ---
 
 # FX & Liquidity Stress Tester
@@ -38,6 +41,23 @@ Rates are read as units of currency X per 1 USD; the mid rate of X per 1 base is
 × 0.85, S2 = receipt `due_offset_days` + 30, S3 = S1 then S2. Receipts pushed
 beyond the last week are outside the horizon: not simulated, but listed.
 
+## Timing assumptions (state them when you report)
+
+- The engine runs on a weekly grid. Week k covers days `7·(k−1)` to `7·k − 1`
+  after `window_start`, and everything due in that week settles on one
+  decision day: first all receipts, then the payment queue, then P2's
+  pre-buying for next week. A receipt due late in a week can pay a bill due
+  earlier in the same week.
+- Results therefore do **not** establish daily liquidity or payment by each
+  bill's own due date. "Late" means not paid in its due week.
+- Holiday quote convention: the decision day is the first rates date on or
+  after the week's first day. If that day has no quote (for example Easter
+  Monday), the next quoted day of the same week is used for every conversion
+  that week. A week with no quote at all stops `simulate.py` with an error.
+- No rate dated after a week's decision day is used.
+
+Details: `references/rules.md`, Section 2.
+
 ## Procedure
 
 (a) **Check the inputs.** Verify the case JSON has all required keys, the ledger
@@ -52,14 +72,15 @@ plain terms: base and foreign currencies, `window_start`, `horizon_weeks`,
 opening balances, spread, fee and minimum buffer, the number of receipts and
 payables in the ledger, the chosen filters, and the fact that the ledgers
 supplied with this Skill are synthetic (a user-supplied ledger is shown as
-given). Do not run anything until the user approves.
+given). Say that the model is weekly (see "Timing assumptions"). Do not run
+anything until the user approves.
 
 (c) **Run `simulate.py` into a new output folder.** The output folder must not
 already hold `journal.csv`, `weekly_balances.csv`, `summary.csv` or
 `summary.md`. Example (from this Skill folder):
 
 ```text
-python3.12 -B scripts/simulate.py \
+python3 -B scripts/simulate.py \
   --case examples/mini_case.json \
   --rates examples/rates_constant.csv \
   --out <NEW-OUTPUT-FOLDER> \
@@ -74,7 +95,7 @@ should have produced for the chosen filters (e.g. `--expect-runs 2` for
 P1 and P2 with FIFO and S0; `16` when no filter is given):
 
 ```text
-python3.12 -B scripts/audit.py \
+python3 -B scripts/audit.py \
   --case examples/mini_case.json \
   --rates examples/rates_constant.csv \
   --run <NEW-OUTPUT-FOLDER> \
@@ -86,7 +107,10 @@ python3.12 -B scripts/audit.py \
 value, fees, spread, tickets, penalties, late and unpaid invoices, max funding
 gaps, average idle foreign balance, outside-horizon receipts). If it prints
 `AUDIT FAIL`, show the failure list from `AUDIT.json` and **stop**; do not
-report results as valid.
+report results as valid. Every report must repeat the weekly timing caveat
+and name any week whose decision day is later than the week's first day (a
+holiday move): compare each week's `date` in `weekly_balances.csv` with
+`window_start + 7·(k−1)`.
 
 ## Checks
 
@@ -111,6 +135,11 @@ adjusted ledger exactly; exactly one penalty per deferral; funding-gap replay
 of each deferral; date/rate_date/rate_used equal the week's decision day and
 mid rate; signs must match the journal table; and the expected-run count with
 no duplicates and no missing runs). Tolerance is 1e-6.
+
+The Skill ships its own tests. From this folder, run
+`python3 -B -m unittest discover -s tests -v`: they rerun the example against
+`examples/expected.md` and check the timing rules (holiday move, a week with
+no quote refused, no later quote used).
 
 ## Outputs and their meaning
 
@@ -145,6 +174,9 @@ A funding gap of a deferral is the missing amount at the mid rate, in base.
 - `simulate.py` exits with `ERROR: ...` and creates no files when an input is
   invalid or the output folder already holds outputs. Fix the input or choose a
   fresh output folder and rerun.
+- `ERROR: no rate date in week k` means the rates file has no quote in that
+  week. Supply the missing quotes from the source; never invent, copy forward
+  or shift rates or dates to make the run start.
 - `audit.py` exits 1 with `AUDIT FAIL` and writes `AUDIT.json`. Show the
   failure list, diagnose the smallest cause (input, rates, or the run itself),
   and stop — never report the run as valid and never change rules, tolerance,
@@ -157,6 +189,8 @@ A funding gap of a deferral is the missing amount at the mid rate, in base.
 
 ## Limitations
 
+- Weekly grid: results do not establish daily liquidity or payment by
+  individual due dates (see "Timing assumptions").
 - The ledgers supplied with this Skill are synthetic; a user-supplied ledger
   is not assumed to be synthetic.
 - ECB reference rates are reference values, not tradable quotes; conversions

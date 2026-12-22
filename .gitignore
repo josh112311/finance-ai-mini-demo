@@ -16,3 +16,6 @@ Thumbs.db
 # Generated Python files, if later tutorials use Python
 __pycache__/
 *.py[cod]
+
+# Release builds (scripts/build_release.py)
+final-project/dist/

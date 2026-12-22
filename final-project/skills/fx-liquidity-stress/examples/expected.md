@@ -4,13 +4,13 @@ Run the Skill on `mini_case.json` with the constant rates file
 `rates_constant.csv` for both policies, FIFO priority and scenario S0:
 
 ```text
-python3.12 -B scripts/simulate.py \
+python3 -B scripts/simulate.py \
   --case examples/mini_case.json \
   --rates examples/rates_constant.csv \
   --out <NEW-OUTPUT-FOLDER> \
   --priority FIFO --scenario S0
 
-python3.12 -B scripts/audit.py \
+python3 -B scripts/audit.py \
   --case examples/mini_case.json \
   --rates examples/rates_constant.csv \
   --run <NEW-OUTPUT-FOLDER> \
@@ -50,10 +50,10 @@ P1's week-1 balance of **USD 63,250.00** was checked by hand:
 - EUR 8,000.00 receipt sold at 0.9 EUR per USD with 0.003 spread:
   8,000 / 0.9 × (1 − 0.003) = 8,862.22 (rounded);
 - minus the USD 20.00 fee on that sell: 60,000.00 + 8,862.22 − 20.00 =
-  62,842.22 before week-1 buying;
+  68,842.22 before week-1 buying;
 - buy EUR 5,000.00 at 0.9 with 0.003 spread and USD 20.00 fee:
   5,000 / 0.9 × 1.003 = 5,572.22 (rounded), plus 20.00 fee;
-- closing week-1 USD = 62,842.22 − 5,572.22 − 20.00 = 63,250.00.
+- closing week-1 USD = 68,842.22 − 5,572.22 − 20.00 = 63,250.00.
 
 The audit checks the arithmetic, not whether the policy rules were followed;
 compare these expected values with the run output before reporting.

@@ -14,8 +14,20 @@ X per 1 base is `X_per_USD ÷ base_per_USD`, with `USD_per_USD` = 1.
 
 - Week k (1..H) has a decision day = the first rates date on or after
   `window_start + 7·(k−1)` days.
+- Holiday quote convention: when the week's first day has no quote (a weekend
+  or a TARGET holiday such as Good Friday, Easter Monday or 1 May), the next
+  quoted day of the same week is the decision day, and every conversion of
+  that week uses its quote. Journal rows and weekly balances carry that date.
+- The decision day must fall inside week k, that is on or before
+  `window_start + 7·k − 1`. If the rates file has no quote in the week,
+  `simulate.py` stops with `ERROR: no rate date in week k` and writes no files
+  (version 1.0.0 and later; earlier versions silently used the next week's
+  quote).
 - A ledger row with `due_offset_days` in `[7·(k−1), 7·k−1]` falls in week k.
 - Order inside a week: (1) receipts, (2) the payment queue, (3) P2 pre-buying.
+  Every row of week k is processed on its decision day, so a receipt due late
+  in the week is available for a bill due earlier in the same week. The model
+  does not measure daily liquidity or payment by each row's own due date.
 - Never use a rate dated after the current decision day.
 
 ## Section 3 — Conversions

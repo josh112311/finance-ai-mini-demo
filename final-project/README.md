@@ -1,4 +1,6 @@
-# FX & Liquidity Stress Tester — Run 2
+# FX & Liquidity Stress Tester
+
+Version 1.0.0 · Apache License 2.0 · changes: `skills/fx-liquidity-stress/CHANGELOG.md`
 
 Built for use with JiuwenSwarm: https://github.com/openJiuwen-ai/jiuwenswarm
 
@@ -24,15 +26,47 @@ optional scenarios, then independently recompute every output and only report
 results that pass the audit. It is a teaching/review workflow, not trading
 advice.
 
+## Read this first: weekly timing assumptions
+
+The engine works on a weekly grid, not day by day. Read these rules before
+using any result.
+
+- **One decision day per week.** Week k covers days `7·(k−1)` to `7·k − 1`
+  after `window_start`. Every receipt and bill due in that week is settled on
+  the week's single decision day.
+- **Receipts come first.** Within a week the engine (1) collects all of that
+  week's receipts (P1 converts foreign receipts at once), (2) works through the
+  payment queue, then (3) lets P2 buy ahead for the next week. A receipt due on
+  a Friday can therefore pay a bill due on the Monday of the same week.
+- **What the results do not show.** They do not establish daily liquidity,
+  shortfalls inside a week, or payment by each bill's own due date. "Late"
+  means not paid in its due week, and funding gaps are weekly figures. Use a
+  daily cash-flow model before relying on payment timing inside a week.
+- **Holiday quote convention.** The decision day is the first date in the
+  rates file on or after the week's first day (`window_start + 7·(k−1)`). If
+  that day has no reference rate, for example on an ECB (TARGET) holiday, the
+  next quoted day of the same week is used, and every conversion that week uses
+  that day's quote. In the fresh CNY case below, week 6 starts on Easter Monday,
+  10 April 2023, so its decision day is Tuesday 11 April; week 9 starts on
+  1 May 2023 and uses 2 May. Journal rows and weekly balances are dated with
+  the decision day.
+- **No later quote is ever used.** No rate dated after a week's decision day is
+  used (checks C8 and audit rule A5). Since version 1.0.0, `simulate.py` stops
+  with an error if a week has no quote at all, instead of silently using a
+  later week's rate. The largest gap in the supplied ECB file is 5 days.
+
+These rules are tested in `skills/fx-liquidity-stress/tests/test_skill.py`
+(see [Tests](#tests)).
+
 ## Software, model and tested versions
 
 - **WorkSwarm 0.2.7** — the agent platform the workflow ran in.
-- **deepseek-v4-flash-0731** — the model that executed the workflow and this
-  packaging.
-- **Python 3.12** — standard library only; no third-party packages, no
-  installs, no network at run time.
-- The fresh case was run with **Python 3.9.6**; a rerun with Python 3.12
-  produced identical CSV files.
+- **deepseek-v4-flash-0731** — the model that executed the workflow and the
+  original packaging.
+- **Python 3.9 or later** — standard library only; no third-party packages,
+  no installs, no network at run time. Release 1.0.0 was tested with Python
+  3.9.6 and 3.12; both give byte-identical CSV files. Commands below use
+  `python3`; use your own interpreter name if it differs.
 - **macOS** — the tested operating system.
 - The FX snapshot input was derived from ECB reference rates (see
   `data/fx/SOURCE.md` for provenance, formulas and attribution terms).
@@ -57,18 +91,18 @@ horizon: listed, not simulated.
 
 Use the Skill `fx-liquidity-stress` (in `skills/fx-liquidity-stress/`) with a
 JiuwenSwarm agent, or run it directly. All commands below run from inside the
-Skill folder and use Python 3.12 with `-B` (no bytecode caches):
+Skill folder and use `-B` (no bytecode caches):
 
 ```text
 cd skills/fx-liquidity-stress
 
-python3.12 -B scripts/simulate.py \
+python3 -B scripts/simulate.py \
   --case examples/mini_case.json \
   --rates examples/rates_constant.csv \
   --out <NEW-OUTPUT-FOLDER> \
   --priority FIFO --scenario S0
 
-python3.12 -B scripts/audit.py \
+python3 -B scripts/audit.py \
   --case examples/mini_case.json \
   --rates examples/rates_constant.csv \
   --run <NEW-OUTPUT-FOLDER> \
@@ -142,12 +176,12 @@ deferral is the missing amount at the mid rate, in base.
 Re-run the main case yourself, from `final-project/`, into a new folder:
 
 ```text
-python3.12 -B scripts/simulate.py \
+python3 -B scripts/simulate.py \
   --case data/ledgers/case_v1.json \
   --rates data/fx/usd_cross_rates.csv \
   --out <NEW-OUTPUT-FOLDER>
 
-python3.12 -B scripts/audit.py \
+python3 -B scripts/audit.py \
   --case data/ledgers/case_v1.json \
   --rates data/fx/usd_cross_rates.csv \
   --run <NEW-OUTPUT-FOLDER> \
@@ -180,6 +214,48 @@ journal, and compare with `weekly_balances.csv` and `summary.csv`. For the
 mini example, compare the generated numbers with
 `skills/fx-liquidity-stress/examples/expected.md`.
 
+## Tests
+
+Two standard-library test suites cover the release. Each runs in a few
+seconds and writes only to temporary folders.
+
+```text
+cd skills/fx-liquidity-stress
+python3 -B -m unittest discover -s tests -v     # the Skill on its own
+
+cd ../..                                      # back to final-project/
+python3 -B -m unittest discover -s tests -v     # project-level release checks
+```
+
+- `skills/fx-liquidity-stress/tests/test_skill.py` ships inside the Skill. It
+  reruns the mini example against `examples/expected.md` and checks the hand
+  calculation; checks that a missing Monday quote moves that week to the next
+  quoted day and still passes the audit; checks that a week with no quote is
+  refused without writing files; and checks that a quote dated after a
+  decision day never changes that week.
+- `tests/test_release.py` reproduces both published journals byte for byte
+  (main case and fresh case, with `AUDIT PASS`), checks the Easter Monday and
+  1 May decision days of the fresh case, checks that the Skill's scripts and
+  examples are identical to the project copies, and checks that no script
+  contains a computer-specific path.
+
+## Releases and verification
+
+Each release is a Git tag (`v1.0.0`) with the Skill ZIP attached. The ZIP is
+built from the tagged commit, not from a working folder, so it contains
+exactly the tagged files:
+
+```text
+python3 scripts/build_release.py --ref v1.0.0
+```
+
+This writes `dist/fx-liquidity-stress-v1.0.0.zip` (top folder
+`fx-liquidity-stress/`, with `SKILL.md`, `LICENSE`, `CHANGELOG.md`, scripts,
+references, examples and tests) and prints its SHA-256 and a per-file manifest.
+The build is reproducible: building the same tag again gives the same SHA-256.
+Compare the printed SHA-256 with the one in the release notes before
+importing the ZIP into JiuwenSwarm.
+
 ## Fresh case: a CNY exporter
 
 A second approved case was run after the main case: a Chinese exporter that
@@ -192,12 +268,12 @@ Results: `outputs/fresh-run-2026-12-15/run/`.
 Repeat it from `final-project/`, writing to a new folder:
 
 ```text
-python3.12 -B skills/fx-liquidity-stress/scripts/simulate.py \
+python3 -B skills/fx-liquidity-stress/scripts/simulate.py \
   --case outputs/fresh-run-2026-12-15/inputs/case_fresh_run.json \
   --rates data/fx/usd_cross_rates.csv \
   --out <NEW-OUTPUT-FOLDER>
 
-python3.12 -B skills/fx-liquidity-stress/scripts/audit.py \
+python3 -B skills/fx-liquidity-stress/scripts/audit.py \
   --case outputs/fresh-run-2026-12-15/inputs/case_fresh_run.json \
   --rates data/fx/usd_cross_rates.csv \
   --run <NEW-OUTPUT-FOLDER> \
@@ -256,6 +332,9 @@ Failures found during the review:
 
 Limitations (also stated in the Skill):
 
+- Weekly grid: each week settles on one decision day, receipts before bills,
+  so the results do not establish daily liquidity or payment by individual
+  due dates (see "Read this first" above).
 - The ledger is synthetic; it is a teaching input, not real cash-flow data.
 - ECB reference rates are reference values, not tradable quotes; conversions
   are illustrative, not executable prices.
@@ -274,6 +353,10 @@ Limitations (also stated in the Skill):
   by WorkSwarm under the author's prompts and approvals.
 - Claude (Anthropic) helped write the specification and prompts and reviewed
   the code.
+- Release 1.0.0 (timing documentation, the missing-quote guard in
+  `simulate.py`, the portable interpreter in `checks_run.py`, the corrected
+  hand check, tests, changelog and release script) was written by Claude
+  (Anthropic) and reviewed and approved by the author.
 - The packaged Skill (`skills/fx-liquidity-stress/`) is a generalization of the
   reviewed workflow: no frozen hashes and no project results inside it, so it
   can be run on a new case.
@@ -301,19 +384,30 @@ final-project/
 └── skills/
     └── fx-liquidity-stress/   the reusable Skill
         ├── SKILL.md           how another user runs the workflow
+        ├── LICENSE            Apache License 2.0
+        ├── CHANGELOG.md       release history
         ├── scripts/           verbatim copies of the three scripts
         ├── references/rules.md  spec sections 2-7 + audit A1-A7 in general form
-        └── examples/          mini case inputs, constant rates, expected.md
+        ├── examples/          mini case inputs, constant rates, expected.md
+        └── tests/             test_skill.py, shipped with the Skill
 ```
+
+Also: `tests/test_release.py` (project-level release checks) and
+`scripts/build_release.py` (builds the release ZIP into `dist/`, which Git
+ignores).
 
 Notes on the folder contents:
 
 - `data/ledgers/ledger_v1_rejected.csv` is a rejected draft and is not used.
+- `docs/run2_spec.md` and the saved outputs are kept as the original review
+  record; they still show the commands and paths used at the time.
 - `outputs/run2-2026-11-17/checks/gate2/failproof/`, `checks/gate2-r2/tampered/`,
   `checks/c7/` and `checks/c7-r2/` contain deliberately wrong files.
 - The folder `run2-2026-11-17` keeps its planned name; the runs were executed
   on 14 Dec 2026.
 - `summary.md` always says "real ECB reference rates", but the C1 and C3
   checks use constant test rates.
-- `scripts/checks_run.py` has a fixed Python path in `PY`; change it for
-  another computer.
+- `scripts/checks_run.py` runs the engine with the same Python that runs it,
+  so it works on any computer. It writes into `outputs/run2-2026-11-17/checks/`;
+  run it on a copy of the folder if you want to keep the saved checks
+  unchanged.

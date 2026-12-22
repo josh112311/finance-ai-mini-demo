@@ -29,7 +29,9 @@ import subprocess
 import sys
 from datetime import datetime, timedelta
 
-PY = "/opt/homebrew/bin/python3.12"
+# Run the engine and audit with the same interpreter that runs this script,
+# so the checks work on any computer (Python 3.9 or later).
+PY = sys.executable
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIM = os.path.join(ROOT, "scripts", "simulate.py")
 AUDIT = os.path.join(ROOT, "scripts", "audit.py")

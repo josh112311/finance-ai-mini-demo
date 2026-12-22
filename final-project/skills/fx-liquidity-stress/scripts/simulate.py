@@ -40,13 +40,21 @@ def load_rates(path):
 
 
 def decision_days(dates, window_start, horizon):
-    """First rates date on/after window_start + 7*(k-1), for k=1..H."""
+    """Decision day of week k = first rates date on/after window_start + 7*(k-1).
+
+    Holiday convention: if the week's first day has no quote (a weekend or a
+    TARGET holiday such as Easter Monday), the next quoted day of the same week
+    is used. A week with no quote at all is an error, so a later week's rate
+    is never used silently.
+    """
     out = []
     for k in range(1, horizon + 1):
         target = window_start + timedelta(days=7 * (k - 1))
+        week_end = target + timedelta(days=6)
         chosen = next((x for x in dates if x >= target), None)
-        if chosen is None:
-            fail("no rate date on/after %s for week %d" % (target, k))
+        if chosen is None or chosen > week_end:
+            fail("no rate date in week %d (%s to %s); add the missing quotes "
+                 "to the rates file" % (k, target, week_end))
         out.append(chosen)
     return out
 
